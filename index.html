@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start-By Planner | BMIS 235 Final Project</title>
+  <meta name="description" content="A planner that tells you the day to start each assignment, built for the BMIS 235 final project.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Start-By Planner</a>
+      <nav><a href="planner.html">The tool</a><a href="presentation.html">Presentation</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Start-By Planner</h1>
+
+    <!-- 1. THE PROBLEM: your three-line statement goes here, word for word -->
+    <section class="block" aria-labelledby="problem">
+      <h2 id="problem">The problem</h2>
+      <div class="card problem-statement">
+        <ol>
+          <li>
+            <div class="todo"><strong>Your turn (line 1)</strong><br>Replace this box with line 1, in your own words: what is slow, broken, or missing, and for whom.</div>
+          </li>
+          <li>
+            <div class="todo"><strong>Your turn (line 2)</strong><br>Replace this box with line 2, in your own words: how you found the problem.</div>
+          </li>
+          <li>
+            <div class="todo"><strong>Your turn (line 3)</strong><br>Replace this box with line 3, in your own words: what "fixed" looks like.</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. THE SOLUTION -->
+    <section class="block" aria-labelledby="solution">
+      <h2 id="solution">The solution</h2>
+      <div class="card">
+        <p>The <strong>Start-By Planner</strong> flips a due-date list around. Instead of showing when something is due, it works backward and shows the day to <em>start</em>.</p>
+        <p>You enter an assignment, its due date, and a rough guess of the hours it takes. The planner then:</p>
+        <ul>
+          <li>splits the work into small daily sessions and leaves a one-day buffer before the deadline,</li>
+          <li>tells you what to work on <em>today</em> and flags anything that is already behind pace,</li>
+          <li>gives you a <strong>"Just start: 10 minutes"</strong> button with a timer, so beginning feels small, and</li>
+          <li>tracks how many days before the deadline you actually started, so you can see if you are improving.</li>
+        </ul>
+        <p><a class="btn" href="planner.html">Open the planner</a> <a class="btn ghost" href="presentation.html">See the presentation</a></p>
+        <p class="muted" style="margin-top:12px">Your list stays in your own browser. Nothing is sent anywhere.</p>
+      </div>
+    </section>
+
+    <!-- 3. DID IT WORK? : write this after someone tests it -->
+    <section class="block" aria-labelledby="worked">
+      <h2 id="worked">Did it work?</h2>
+      <div class="todo">
+        <strong>Your turn</strong><br>
+        After someone with the problem tries the planner, write this section in your own words. Cover: who used it and how, whether it fixed the problem and how you know (the "average days before due I started" number on the tool is useful evidence), and what you changed after watching them use it.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">Built by [YOUR NAME] &middot; BMIS 235 Final Project</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start-By Planner</title>
+  <meta name="description" content="Tells you the day to START each assignment, not just the day it is due.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="timerbar" id="timerbar" role="status" aria-live="polite">
+    <span>Working on <strong id="timerName"></strong></span>
+    <span class="clock" id="clock">10:00</span>
+    <button class="btn small" id="timerStop" type="button">Stop and log time so far</button>
+    <button class="btn small" id="timerCancel" type="button">Cancel</button>
+  </div>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Start-By Planner</a>
+      <nav><a href="index.html">Home</a><a href="presentation.html">Presentation</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>What do I need to start today?</h1>
+    <p class="muted">Today is <strong id="today"></strong>. Add an assignment, its due date, and a rough estimate of the hours it takes. The planner works backward and tells you the day to start, and gives you a 10-minute way to begin.</p>
+
+    <div id="note" class="todo" hidden role="status"></div>
+
+    <section class="card" aria-labelledby="addh">
+      <h2 id="addh">Add an assignment</h2>
+      <form class="add" id="addForm">
+        <div>
+          <label for="nameInput">Assignment</label>
+          <input id="nameInput" type="text" required maxlength="80" placeholder="e.g. BMIS 235 final project">
+        </div>
+        <div>
+          <label for="dueInput">Due date</label>
+          <input id="dueInput" type="date" required>
+        </div>
+        <div>
+          <label for="hoursInput">Hours it will take</label>
+          <input id="hoursInput" type="number" min="0.25" max="100" step="0.25" value="3" required>
+        </div>
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <div class="settings" style="margin-top:14px">
+        <div>
+          <label for="perDay">Minutes per day I will work</label>
+          <input id="perDay" type="number" min="10" max="480" step="5" value="45">
+        </div>
+        <p class="muted" style="margin:0;flex:1 1 260px">Small daily sessions beat one big night-before session. The planner also leaves a one-day buffer before the due date.</p>
+      </div>
+    </section>
+
+    <div class="summary" aria-label="Summary">
+      <div class="stat"><b id="sumToday">0 min</b><span>to work on today</span></div>
+      <div class="stat"><b id="sumActive">0</b><span>unfinished assignments</span></div>
+      <div class="stat"><b id="sumBehind">0</b><span>behind pace</span></div>
+      <div class="stat"><b id="sumLead">-</b><span>average days before due I started</span></div>
+    </div>
+
+    <section aria-labelledby="listh">
+      <h2 id="listh">Your assignments</h2>
+      <div id="tasks"></div>
+    </section>
+
+    <p class="muted">Your list is saved only in this browser on this device. Nothing is sent anywhere.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">Built by [YOUR NAME] for BMIS 235. <a href="index.html">Back to home</a></div>
+  </footer>
+  <script src="planner.js"></script>
+</body>
+</html>
