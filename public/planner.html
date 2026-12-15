@@ -31,20 +31,27 @@
     <section class="card" aria-labelledby="addh">
       <h2 id="addh">Add an assignment</h2>
       <form class="add" id="addForm">
-        <div>
+        <div class="wide">
           <label for="nameInput">Assignment</label>
-          <input id="nameInput" type="text" required maxlength="80" placeholder="e.g. BMIS 235 final project">
+          <input id="nameInput" type="text" required maxlength="80" placeholder="e.g. Accounting homework 12">
+        </div>
+        <div>
+          <label for="typeInput">Type</label>
+          <select id="typeInput"></select>
         </div>
         <div>
           <label for="dueInput">Due date</label>
           <input id="dueInput" type="date" required>
         </div>
         <div>
-          <label for="hoursInput">Hours it will take</label>
-          <input id="hoursInput" type="number" min="0.25" max="100" step="0.25" value="3" required>
+          <label for="hoursInput">Hours I think it takes</label>
+          <input id="hoursInput" type="number" min="0.1" max="100" step="any" value="3" required>
         </div>
-        <button class="btn" type="submit">Add</button>
+        <div style="align-self:end">
+          <button class="btn" type="submit">Add</button>
+        </div>
       </form>
+      <div class="hint" id="hint" aria-live="polite"></div>
       <div class="settings" style="margin-top:14px">
         <div>
           <label for="perDay">Minutes per day I will work</label>
@@ -66,7 +73,40 @@
       <div id="tasks"></div>
     </section>
 
-    <p class="muted">Your list is saved only in this browser on this device. Nothing is sent anywhere.</p>
+    <section class="card" aria-labelledby="histh" style="margin-top:28px">
+      <h2 id="histh">My past assignments</h2>
+      <p class="muted">Add assignments you already finished and how long they really took. The planner learns how long things take <em>you</em> and corrects your time guesses on new assignments.</p>
+      <form class="hist" id="histForm">
+        <div class="wide">
+          <label for="hName">Finished assignment</label>
+          <input id="hName" type="text" required maxlength="80" placeholder="e.g. Accounting homework 11">
+        </div>
+        <div>
+          <label for="hType">Type</label>
+          <select id="hType"></select>
+        </div>
+        <div>
+          <label for="hGuess">I thought it would take (hours, optional)</label>
+          <input id="hGuess" type="number" min="0.1" max="100" step="any" placeholder="e.g. 1">
+        </div>
+        <div>
+          <label for="hActual">It actually took (hours)</label>
+          <input id="hActual" type="number" min="0.1" max="100" step="any" required placeholder="e.g. 2.5">
+        </div>
+        <div style="align-self:end"><button class="btn" type="submit">Save</button></div>
+      </form>
+
+      <details class="import">
+        <summary>Upload a CSV of past assignments</summary>
+        <p class="muted" style="margin-top:8px">One assignment per line with four columns: <code>name,type,estimated_hours,actual_hours</code>. Leave estimated_hours empty if you did not guess. Type can be Homework, Essay or paper, Quiz or exam prep, Project, Reading, or Other.</p>
+        <input id="csvFile" type="file" accept=".csv,text/csv" aria-label="Choose a CSV file">
+      </details>
+
+      <p class="insight" id="insight"></p>
+      <div id="history"></div>
+    </section>
+
+    <p class="muted" style="margin-top:20px">Your lists are saved only in this browser on this device. Nothing is sent anywhere.</p>
   </main>
 
   <footer class="site">
