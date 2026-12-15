@@ -124,3 +124,21 @@ a.bigcard:hover { transform: translateY(-3px); border-color: var(--accent); }
 a.bigcard h3 { font-size: 1.5rem; color: var(--accent); margin-bottom: 4px; }
 a.bigcard p { margin: 0; color: var(--muted); }
 .takeaways { max-width: 900px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+
+/* ---------- history / learning ---------- */
+.hint { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--line); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.hint.good { border-style: solid; border-color: var(--ok); }
+form.add { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+form.add .wide { grid-column: span 2; }
+@media (max-width: 719px) { form.add .wide { grid-column: auto; } }
+form.hist { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
+form.hist .wide { grid-column: span 2; }
+@media (max-width: 719px) { form.hist .wide { grid-column: auto; } }
+.hist-row { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.hist-row:first-child { border-top: 0; }
+.hist-row .what { font-weight: 600; }
+.hist-row .sub { color: var(--muted); font-size: 0.9rem; }
+.insight { font-weight: 600; margin: 12px 0 0; }
+details.import { margin-top: 14px; }
+details.import summary { cursor: pointer; font-weight: 600; }
+select { appearance: auto; }
